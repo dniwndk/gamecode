@@ -31,6 +31,7 @@ jobs:
             package-lock.json
             name-remains/package-lock.json
             kivotos/package-lock.json
+            throneline/package-lock.json
       - run: npm ci
       - name: 규칙·시뮬레이션 검사 (headless 기준 · 감사)
         run: npm test
@@ -60,6 +61,17 @@ jobs:
           npm run build
       - name: 「키보토스 택티컬 프론트라인」을 배포본 하위 경로(/kivotos/)에 싣기
         run: cp -r kivotos/dist dist/kivotos
+      - name: 「왕좌의 전열」 검사·빌드 (throneline/ · 규칙 테스트·타입·빌드)
+        working-directory: throneline
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: 「왕좌의 전열」 브라우저 검사 (데스크톱·휴대폰 한 판)
+        working-directory: throneline
+        run: node tests/e2e/play.e2e.mjs test-results/e2e
+      - name: 「왕좌의 전열」을 배포본 하위 경로(/throneline/)에 싣기
+        run: cp -r throneline/dist dist/throneline
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

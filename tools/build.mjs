@@ -84,7 +84,7 @@ self.addEventListener('activate', (e) => {
 });
 // 예전 판본의 서비스 워커는 같은 사이트의 다른 게임(name-remains/, kivotos/) 화면까지 이 게임으로 열었다.
 // 그런 탭이 있으면 기다리지 않고 바로 교대한 뒤, 그 탭을 원래 주소로 다시 연다.
-const OTHERS = ['/name-remains/', '/kivotos/'];
+const OTHERS = ['/name-remains/', '/kivotos/', '/throneline/'];
 const isOther = (url) => OTHERS.some((p) => new URL(url).pathname.includes(p));
 const otherTabs = () => self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => cs.filter((c) => isOther(c.url)));
 const rescueOtherGame = () => otherTabs().then((cs) => { if (cs.length) return self.skipWaiting(); });
